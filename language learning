@@ -1,0 +1,135 @@
+import random
+
+spanish_words = [
+    {"spanish": "de", "english": "of , from"},
+    {"spanish": "que", "english": "that , which"},
+    {"spanish": "el", "english": "the "},
+    {"spanish": "la", "english": "the "},
+    {"spanish": "en", "english": "in ,on"},
+    {"spanish": "y", "english": "and"},
+    {"spanish": "a", "english": "to , at"},
+    {"spanish": "los", "english": "the "},
+    {"spanish": "se", "english": "oneself"},
+    {"spanish": "del", "english": "of the ,from the"},
+    {"spanish": "las", "english": "the "},
+    {"spanish": "por", "english": "for , by ,through"},
+    {"spanish": "un", "english": "a , an"},
+    {"spanish": "para", "english": "for , in order to"},
+    {"spanish": "con", "english": "with"},
+    {"spanish": "no", "english": "no , not"},
+    {"spanish": "una", "english": "a , an "},
+    {"spanish": "su", "english": "his , her , your , their"},
+    {"spanish": "al", "english": "to the"},
+    {"spanish": "lo", "english": "it , him"},
+    {"spanish": "como", "english": "like ,as , how"},
+    {"spanish": "más", "english": "more"},
+    {"spanish": "pero", "english": "but"},
+    {"spanish": "sus", "english": "his , her , their"},
+    {"spanish": "le", "english": "to him , to her"},
+    {"spanish": "ya", "english": "already , now"},
+    {"spanish": "o", "english": "or"},
+    {"spanish": "este", "english": "this"},
+    {"spanish": "sí", "english": "yes"},
+    {"spanish": "porque", "english": "because"},
+    {"spanish": "esta", "english": "this"},
+    {"spanish": "entre", "english": "between , among"},
+    {"spanish": "cuando", "english": "when"},
+    {"spanish": "muy", "english": "very"},
+    {"spanish": "sin", "english": "without"},
+    {"spanish": "sobre", "english": "on , about , over"},
+    {"spanish": "también", "english": "also ,too"},
+    {"spanish": "me", "english": "me"},
+    {"spanish": "hasta", "english": "until ,even"},
+    {"spanish": "hay", "english": "there is , there are"},
+    {"spanish": "donde", "english": "where"},
+    {"spanish": "quien", "english": "who"},
+    {"spanish": "desde", "english": "from , since"},
+    {"spanish": "todo", "english": "all , everything"},
+    {"spanish": "nos", "english": "us"},
+    {"spanish": "durante", "english": "during"},
+    {"spanish": "todos", "english": "everyone , all"},
+    {"spanish": "uno", "english": "one"},
+    {"spanish": "les", "english": "to them"},
+    {"spanish": "ni", "english": "neither , nor"},
+    {"spanish": "contra", "english": "against"},
+    {"spanish": "otros", "english": "others"},
+    {"spanish": "ese", "english": "that "},
+    {"spanish": "eso", "english": "that"},
+    {"spanish": "ante", "english": "before ,in front of"},
+    {"spanish": "ellos", "english": "they"},
+    {"spanish": "e", "english": "and"},
+    {"spanish": "esto", "english": "this"},
+    {"spanish": "mí", "english": "me"},
+    {"spanish": "antes", "english": "before"},
+    {"spanish": "algunos", "english": "some"},
+    {"spanish": "qué", "english": "what"},
+    {"spanish": "unos", "english": "some ,a few"},
+    {"spanish": "yo", "english": "I"},
+    {"spanish": "otro", "english": "other , another"},
+    {"spanish": "otras", "english": "others "},
+    {"spanish": "otra", "english": "another "},
+    {"spanish": "él", "english": "he , him"},
+    {"spanish": "tanto", "english": "so much"},
+    {"spanish": "esa", "english": "that "},
+    {"spanish": "estos", "english": "these"},
+    {"spanish": "mucho", "english": "much , a lot"},
+    {"spanish": "quienes", "english": "who"},
+    {"spanish": "nada", "english": "nothing"},
+    {"spanish": "muchos", "english": "many"},
+    {"spanish": "cual", "english": "which"},
+    {"spanish": "poco", "english": "little , few"},
+    {"spanish": "ella", "english": "she , her"},
+    {"spanish": "estar", "english": "to be "},
+    {"spanish": "estas", "english": "these "},
+    {"spanish": "algunas", "english": "some "},
+    {"spanish": "algo", "english": "something"},
+    {"spanish": "nosotros", "english": "we , us"},
+    {"spanish": "mi", "english": "my"},
+    {"spanish": "mis", "english": "my"},
+    {"spanish": "tú", "english": "you "},
+    {"spanish": "te", "english": "you , yourself"},
+    {"spanish": "ti", "english": "you"},
+    {"spanish": "tu", "english": "your"},
+    {"spanish": "ser", "english": "to be (essential)"},
+    {"spanish": "hacer", "english": "to do , to make"},
+    {"spanish": "tener", "english": "to have"},
+    {"spanish": "bien", "english": "well ,good"},
+    {"spanish": "aquí", "english": "here"},
+    {"spanish": "ahora", "english": "now"},
+    {"spanish": "tiempo", "english": "time , weather"},
+    {"spanish": "vida", "english": "life"},
+    {"spanish": "día", "english": "day"},
+    {"spanish": "hombre", "english": "man"},
+    {"spanish": "mujer", "english": "woman"},
+    {"spanish": "casa", "english": "house"},
+    {"spanish": "agua", "english": "water"},
+    {"spanish": "bueno", "english": "good"},
+    {"spanish": "grande", "english": "big , large"}
+]
+
+
+def quiz_user(words):
+    random.shuffle(words)
+    score=0
+
+    for word in words:
+        print(f"What is the english translation of '{word['spanish']}' ?")
+        user_ans=input('your answer: ').lower().strip()
+        correct_ans= word['english'].lower()
+
+        if user_ans==correct_ans:
+            print('Correct! \n')
+            score+=1
+
+        else:
+            print(f'Wrong idiot! The correct answer is: {correct_ans}\n')
+
+    print(f'Quiz complete! ur score: {score}/{len(word)}')
+
+def main():
+    print('Welcome to language learning flashcards app!')
+    input('pls enter to start the quiz..')
+    quiz_user(spanish_words)
+
+if __name__=="__main__":
+    main()
